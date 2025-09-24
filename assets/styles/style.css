@@ -1,0 +1,165 @@
+/* Estilos generales */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+  display: grid;
+  place-items: center;
+}
+
+/* Contenedores principales según la guía */
+.dive,
+.dive2 {
+  width: min(720px, 92vw);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+h2 {
+  margin: 8px 0 16px;
+  font-size: 20px;
+  color: #374151;
+}
+p {
+  margin: 8px 0;
+}
+hr {
+  margin: 16px 0 20px;
+  border: none;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+label {
+  display: inline-block;
+  width: 220px;
+  margin: 8px 0;
+}
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  width: calc(100% - 230px);
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+}
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.btn-primario,
+.btn-secundario {
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-primario {
+  background: #2563eb;
+  color: #fff;
+}
+.btn-primario:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secundario {
+  background: #e5e7eb;
+  color: #111827;
+}
+.btn-secundario:hover {
+  filter: brightness(1.03);
+}
+
+.tarjeta {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+/* Marco centrado para la imagen */
+.img-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0 18px; /* igual que tenías */
+}
+
+/* Imagen 225x225, sin deformarse */
+.imagen-resultado {
+  width: 225px;
+  height: 225px;
+  object-fit: cover; /* recorta sin distorsión */
+  border-radius: 14px; /* esquinas suaves */
+  border: 4px solid #ffffff; /* marco blanco sutil */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); /* sombra */
+  image-rendering: auto; /* buena calidad para fotos */
+}
+
+/* --- Toast minimalista (validación) --- */
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #111827; /* gris casi negro (combina con tu paleta) */
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+  pointer-events: none; /* no interrumpe la UI */
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* En móviles muy pequeños, reduce un poco el tamaño */
+@media (max-width: 360px) {
+  .imagen-resultado {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Responsive simple */
+@media (max-width: 560px) {
+  label {
+    width: 100%;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="date"] {
+    width: 100%;
+  }
+}
